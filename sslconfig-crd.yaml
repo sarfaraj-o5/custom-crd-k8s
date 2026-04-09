@@ -1,0 +1,31 @@
+apiVersion: "apiextension.k8s.io/v1beta1"
+kind: "CustomResourceDefinition"
+metadata:
+  name: "sslconfigs.blog.xxx.com"
+spec:
+  group: "blog.xxx.com"
+  version: "v1alpha1"
+  scope: "Namespaced"
+  names:
+    plural: "sslconfigs"
+    singular: "sslconfig"
+    kind: "SsslConfig"
+  validation:
+    openAPIV3Schema:
+      required: ["spec"]
+      properties: 
+        spec:
+          required: ["cert","key","domain"]
+          properties:
+            cert:
+              type: "string"
+              minimum: 1
+            key:
+              type: "string"
+              minimum: 1
+            domain:
+              type: "string"
+              minimum: 1
+
+      ## kubectl create -f sslconfig-crd.yaml
+      ## kubectl get crd     

@@ -1,0 +1,13 @@
+## Step-2:  Create objects using the definition we created above
+apiVersion: "blog.xxx.com"
+kind: "SsslConfig"
+metadata:
+  name: "sslconfigs-xxx.com"
+spec: 
+  cert: "my cert file"
+  key: "my private key"
+  domain: "*.xxx.com"
+  provider: "digicert"
+
+# kubectl create -f crd-obj.yaml
+# kubectl get sslconfig
